@@ -86,19 +86,3 @@
     io.observe(chart);
   } else { draw(); }
 })();
-
-/* Provider logos (6 Dec 2026): a .mono badge shows /logos/<data-logo>.svg (or .png) if that file exists,
-   otherwise keeps its initials. Rex adds the official files himself; nothing to change here. */
-(function () {
-  Array.prototype.forEach.call(document.querySelectorAll('.mono[data-logo]'), function (el) {
-    var name = el.getAttribute('data-logo');
-    function tryExt(list) {
-      if (!list.length) return;
-      var src = '/logos/' + name + '.' + list[0], img = new Image();
-      img.onload = function () { el.style.backgroundImage = 'url("' + src + '")'; el.classList.add('has-logo'); };
-      img.onerror = function () { tryExt(list.slice(1)); };
-      img.src = src;
-    }
-    tryExt(['svg', 'png']);
-  });
-})();
