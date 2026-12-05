@@ -608,22 +608,6 @@ h2.sm{font:700 21px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 14px}
 .ph .pico{font-size:24px;line-height:1;margin-right:-2px}
 .pg .pw.gc{background:linear-gradient(90deg,var(--amber-pale) 0,rgba(253,243,222,0) 55%);border-left:5px solid var(--amber);margin-top:0}
 .pbest::before{content:"★ ";color:var(--amber)}
-.pname{display:inline-flex;align-items:center;gap:14px}
-.pname .mono{width:52px;height:52px;font-size:19px;border-radius:14px}
-.mono{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;
-  font:700 13px/1 var(--sans);letter-spacing:.02em;color:#fff;background:var(--teal-deep);
-  box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
-.pan a{display:inline-flex;align-items:center;gap:10px}
-.pan small{margin-left:44px}
-/* neutral badge tones from the site palette (not brand colours) */
-.m-pl,.m-po,.m-en{background:var(--teal-deep)}
-.m-se,.m-sy,.m-aw{background:var(--teal)}
-.m-tp,.m-tb,.m-sa{background:#5C6B68}
-.m-ke,.m-mm{background:#3E4F4C}
-.pa{border-radius:12px;padding:10px 10px!important;margin:0 -10px;transition:background .12s ease}
-.pa:hover{background:rgba(255,255,255,.9)}
-.pa+.pa{border-top:1px dashed var(--rule)}
-.pa.psp .mono{display:none}
 .pbtn .b-go,.pbtn .b-copy{border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .pbtn .b-go:hover,.pbtn .b-copy:hover{transform:translateY(-1px)}
 .phero{position:relative;overflow:hidden}
@@ -631,8 +615,18 @@ h2.sm{font:700 21px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 14px}
   background:radial-gradient(circle,rgba(232,163,23,.22),rgba(232,163,23,0) 70%);pointer-events:none}
 .phero .wrap{position:relative;z-index:1}
 @media (max-width:680px){
-  .pname{gap:10px}
-  .pname .mono{width:42px;height:42px;font-size:16px;border-radius:12px}
-  .pan small{margin-left:0}
   .pa{margin:0 -6px;padding:10px 6px!important}
 }
+
+/* ---------- polish 2 (6 Dec 2026): trust chips, cleaner rows — keep IDENTICAL on both sites ---------- */
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.trust li{font:600 12.5px/1 var(--sans);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  padding:8px 12px;border-radius:999px}
+.ptitle{letter-spacing:-.035em}
+.pan a{font-weight:700;letter-spacing:-.01em}
+.pan a:hover,.pname:hover{color:var(--teal)}
+.pat{display:flex;align-items:center;gap:10px}
+.pat::after{content:"";flex:1;height:1px;background:var(--rule)}
+.pgift{background:#fff;border:1px dashed var(--amber);border-radius:10px;padding:9px 11px}
+.pfine{text-align:center;max-width:62ch;margin:10px auto 0}
+@media (max-width:680px){ .trust li{font-size:12px;padding:7px 10px} }
