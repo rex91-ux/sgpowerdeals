@@ -600,3 +600,33 @@ h2.sm{font:700 21px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 14px}
   .pbig b,.pbig i{font-size:26px}
 }
 @media (min-width:681px){ .pa{grid-template-columns:1fr 160px 250px} .pab{justify-content:flex-end} }
+
+/* ---------- polish (6 Dec 2026): initials badges, section icons, card styling — keep IDENTICAL on both sites ---------- */
+.pg{border:0;box-shadow:0 1px 2px rgba(16,29,31,.06),0 8px 24px rgba(16,29,31,.08);border-radius:20px;transition:box-shadow .15s ease}
+.pg:hover{box-shadow:0 1px 2px rgba(16,29,31,.06),0 12px 32px rgba(16,29,31,.12)}
+.ph{border-bottom:1px solid var(--rule);padding-bottom:14px}
+.ph .pico{font-size:24px;line-height:1;margin-right:-2px}
+.pg .pw.gc{background:linear-gradient(90deg,var(--amber-pale) 0,rgba(253,243,222,0) 55%);border-left:5px solid var(--amber);margin-top:0}
+.pbest::before{content:"★ ";color:var(--amber)}
+.pbtn .b-go,.pbtn .b-copy{border-radius:12px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.pbtn .b-go:hover,.pbtn .b-copy:hover{transform:translateY(-1px)}
+.phero{position:relative;overflow:hidden}
+.phero::after{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,23,.22),rgba(232,163,23,0) 70%);pointer-events:none}
+.phero .wrap{position:relative;z-index:1}
+@media (max-width:680px){
+  .pa{margin:0 -6px;padding:10px 6px!important}
+}
+
+/* ---------- polish 2 (6 Dec 2026): trust chips, cleaner rows — keep IDENTICAL on both sites ---------- */
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}
+.trust li{font:600 12.5px/1 var(--sans);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  padding:8px 12px;border-radius:999px}
+.ptitle{letter-spacing:-.035em}
+.pan a{font-weight:700;letter-spacing:-.01em}
+.pan a:hover,.pname:hover{color:var(--teal)}
+.pat{display:flex;align-items:center;gap:10px}
+.pat::after{content:"";flex:1;height:1px;background:var(--rule)}
+.pgift{background:#fff;border:1px dashed var(--amber);border-radius:10px;padding:9px 11px}
+.pfine{text-align:center;max-width:62ch;margin:10px auto 0}
+@media (max-width:680px){ .trust li{font-size:12px;padding:7px 10px} }
