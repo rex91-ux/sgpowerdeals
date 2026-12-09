@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-08T07:49:42+00:00",
+  "last_run": "2026-12-09T07:00:28+00:00",
   "status": "CHANGED",
   "expected_baseline": "2026-10-13",
   "changes": [
@@ -22,10 +22,9 @@
     {
       "field": "factsheet powerfix_25",
       "was": "20260615(300)",
-      "now": "20261029(300)",
-      "was_rate_inc_gst": 32.7,
-      "now_rate_inc_gst": 32.7,
-      "severity": "repriced"
+      "now": "NOT FOUND on plans page",
+      "severity": "investigate",
+      "note": "Either the plan was withdrawn or their markup changed. Check by hand before trusting this."
     },
     {
       "field": "rebate PowerFIX 24",
@@ -49,7 +48,6 @@
     "factsheets": {
       "powerfix_24": "20261008(283.5)",
       "powerfix_36": "20261006(281)",
-      "powerfix_25": "20261029(300)",
       "powerfix_12": "20261006(285.8)"
     },
     "campaign_code_present": true,
@@ -58,14 +56,12 @@
       "//www.savewithtuas.com/assets/pdf/tps_relocation-faqs.pdf",
       "/assets/pdf/2026/insurance/tncs_complimentary-insurance2026_jan-dec26.pdf",
       "/assets/pdf/2026/non-standard-tnc_v190626.pdf",
-      "/assets/pdf/2026/ongreen_tnc_20261207.pdf",
       "/assets/pdf/2026/online_tnc_20261207.pdf",
       "/assets/pdf/2026/powerfix_12_20261006(285.8).pdf",
       "/assets/pdf/2026/prpl26-tncs_261207.pdf",
       "/assets/pdf/2026/standard_tnc_v190626.pdf",
       "/assets/pdf/2026/tncs_complimentary-insurance2026_jan-dec26.pdf",
       "/assets/powerfix_24_20261008(283.5)-$120_bill_rebate.pdf",
-      "/assets/powerfix_25_20261029(300)-$120_bill_rebate.pdf",
       "/assets/powerfix_36_20261006(281)-$200_bill_rebate.pdf",
       "/assets/referral-tnc_20260102-1767335359.pdf"
     ],
@@ -80,8 +76,7 @@
     "decimal_rates_seen": [
       0.3063,
       0.309,
-      0.3115,
-      0.327
+      0.3115
     ]
   },
   "sources": {
