@@ -18,6 +18,17 @@
           swap the winner. Same figures appear in several blocks.
        4. the static rows inside #board are only a no-JS fallback;
           regenerate them or leave them (JS replaces them on load)
+     Geneco and Sembcorp (added 19 Dec 2026) are in the JSON with
+     t24 only — neither sells a 3-year plan — and no referral code of mine.
+     Geneco: geneco.sg/residential/electricity-plans (GENECO130 to 4 Jan
+     2027). Sembcorp's own site shows no public rates; its 30.90¢ is from
+     the Government comparison portal (21 Nov 2026). Geneco also has a row
+     in the 2-year "Prefer another?" block — keep it in step.
+     The home-type pages (/cheapest-electricity-*/) read this JSON too, so
+     they update themselves when you edit it here.
+     The homepage FAQ (added 19 Dec 2026) quotes 28.90¢, $584, 31.16¢
+     and the PacificLight/Senoko/Tuas stacking rules — update both the
+     visible FAQ and the JSON-LD copy at the bottom when those change.
      Counting rule: total = rate x usage x term, minus the best rebate
      you can get by entering a code, paying by GIRO at most (no
      specific bank card). Referral credits counted only where the
@@ -25,14 +36,18 @@
      ========================================================= -->
 
 <title>Cheapest Electricity Plan in Singapore (Dec 2026) — Rates &amp; Referral Codes | SG Power Deals</title>
-<meta name="description" content="The best electricity deal in Singapore as at 9 December 2026, at a glance: PacificLight, Senoko, Tuas Power and Keppel Electric ranked by what you'd actually pay at your usage, with working referral codes for each.">
+<meta name="description" content="The best electricity deal in Singapore as at 9 December 2026, at a glance: PacificLight, Senoko, Tuas Power, Keppel, Geneco and Sembcorp ranked by what you'd actually pay at your usage, with working referral codes.">
 <link rel="canonical" href="https://sgpowerdeals.com/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cheapest electricity plan in Singapore right now — SG Power Deals">
-<meta property="og:description" content="Four retailers ranked by what you'd actually pay at your usage, checked against their own factsheets. Plus working referral codes.">
+<meta property="og:description" content="Six retailers ranked by what you'd actually pay at your usage, checked against their own factsheets. Plus working referral codes.">
 <meta property="og:url" content="https://sgpowerdeals.com/">
 <meta property="og:locale" content="en_SG">
+<meta property="og:image" content="https://sgpowerdeals.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0C5C63">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +97,7 @@
     </div>
     <div class="palt"><div class="pat">Prefer another?</div>
       <div class="pa gc"><div class="pan"><a href="/senoko-energy-referral-code/">Senoko Energy</a><small>cheapest on 2 years: Friends rate with my code + $120 SGIROBC120 (they stack)</small></div><div class="pprice"><b>29.50¢</b><span>$2,611</span><em class="pdiff dn">−$5</em></div><div class="pab"><button type="button" class="b-copy" data-copy="S7RMM628">S7RMM628 ⧉</button><button type="button" class="b-copy" data-copy="SGIROBC120">SGIROBC120 ⧉</button><a class="b-go" href="https://senoko.sg/Refer" rel="nofollow sponsored noopener" target="_blank">Sign up →</a></div><span class="said"></span></div>
+      <div class="pa gc"><div class="pan"><a href="/geneco-vs-pacificlight/">Geneco</a><small>Get It Fixed 24 + $130 GENECO130 (first 1,300 online, to 4 Jan) · no code of mine</small></div><div class="pprice"><b>30.50¢</b><span>$2,714</span><em class="pdiff">+$98</em></div><div class="pab"><button type="button" class="b-copy" data-copy="GENECO130">GENECO130 ⧉</button><a class="b-go" href="https://www.geneco.sg/residential/electricity-plans/" rel="nofollow noopener" target="_blank">Sign up →</a></div><span class="said"></span></div>
       <div class="pa gc"><div class="pan"><a href="/keppel-electric-referral-code/">Keppel Electric</a><small>FIXED24 + $125 NEW125 · or my referral link: FIXED24 Special 30.40¢ + $25</small></div><div class="pprice"><b>30.90¢</b><span>$2,756</span><em class="pdiff">+$140</em></div><div class="pab"><button type="button" class="b-copy" data-copy="NEW125">NEW125 ⧉</button><a class="b-go" href="https://www.keppelelectric.com/signup/select-plan/MjAxNTUx/UkVGRVIwMDE%3D" rel="nofollow sponsored noopener" target="_blank">Referral link →</a></div><span class="said"></span></div>
       <div class="pa gc"><div class="pan"><a href="/tuas-power-referral-code/">Tuas Power</a><small>PowerFIX 24 · free 12 months of Singlife insurance · total includes the $120 online rebate, last day 10 Jan</small></div><div class="pprice"><b>30.90¢</b><span>$2,761</span><em class="pdiff">+$145</em></div><div class="pab"><button type="button" class="b-copy" data-copy="RCC6MWL">RCC6MWL ⧉</button><a class="b-go" href="https://www.savewithtuas.com/our-electricity-plans/" rel="nofollow sponsored noopener" target="_blank">Sign up →</a></div><span class="said"></span></div>
       <div class="pa psp"><div class="pan"><span class="spn">SP Group tariff</span><small>what you pay if you never switch · 2 years</small></div><div class="pprice"><b>31.16¢</b><span>$2,905</span><em class="pdiff">+$289</em></div><div class="pab"></div></div>
@@ -141,14 +157,29 @@
     <li class="row"><span class="rk">3</span><div class="who"><b>Tuas Power</b><span>PowerFIX 36 · 30.63¢</span><small>ONLINE rebate $200 · to 10 Jan</small></div><div class="tot"><b>$4,084</b><span>+$310</span></div></li>
     <li class="row"><span class="rk">4</span><div class="who"><b>Keppel Electric</b><span>FIXED36 · 30.63¢</span><small>NEW100 rebate $100 · no referral on 36 months</small></div><div class="tot"><b>$4,184</b><span>+$410</span></div></li>
   </ol>
+  <p class="fine" id="boardnote"></p>
   <div class="spline" id="spline">SP Group regulated tariff, if you never switch: <b>31.16¢</b> · <b id="spTot">$4,358</b> over 3 years</div>
 
-  <p class="fine">Rates include 9% GST and are read from each retailer’s own site or factsheet on 9 Dec 2026. Rebates assume you keep the contract to the end — every retailer claws them back if you leave early. Not counted: card-linked rebates (Maybank, Trust, Tiger BOSS), gifts, miles, and Tuas’s S$20 referral, which Tuas says may be “revised” when combined with its campaign. Geneco is also at 30.50¢ on 2 years but isn’t covered here.</p>
+  <p class="fine">Rates include 9% GST and are read from each retailer’s own site or factsheet on 9 Dec 2026. Rebates assume you keep the contract to the end — every retailer claws them back if you leave early. Not counted: card-linked rebates (Maybank, Trust, Tiger BOSS), gifts, miles, and Tuas’s S$20 referral, which Tuas says may be “revised” when combined with its campaign. Geneco and Sembcorp sell no 3-year plan, so they appear on the 2-year view only; Sembcorp shows no public rates on its own site, so its rate is from the Government comparison portal (21 Nov 2026). Flo Energy and Union Power aren’t covered yet.</p>
 </div></section>
 
 <section><div class="wrap">
   <h2>How the rates here are checked</h2>
   <p class="fine">Singapore's retailers reprice several times a year, and not always in the same direction — in October 2026 Tuas raised its fixed rates while PacificLight cut, and Senoko raised its public rates two weeks later — so a referral page written once and left alone is worthless within months. Rates are read from the retailers' own plan factsheets, not from comparison blogs, and every page carries the date it was last verified. All rates are quoted <b>including 9% GST</b>, which is how retailers quote them; SP announces the regulated tariff <em>before</em> GST, so comparing the two directly overstates savings by 9%.</p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kicker">Questions</p>
+  <h2>Frequently asked</h2>
+  <div class="faq">
+    <details><summary>Which electricity retailer is cheapest in Singapore right now?</summary><div class="body"><p>On a 3-year plan, PacificLight’s Savvy Saver 36 at 28.90¢/kWh, about $584 less than SP’s tariff over three years for a 4-room flat after its GETBACK36 rebate. On 2 years, Senoko’s Friends rate and PacificLight’s Savvy Saver 24 are within $5 of each other. The comparison on this page ranks all six retailers at your own usage.</p></div></details>
+    <details><summary>Is it worth switching away from SP’s tariff?</summary><div class="body"><p>Usually, yes. Every fixed plan compared here is cheaper per kWh than SP’s 31.16¢ for Oct–Dec 2026, and SP’s tariff changes every quarter, while a fixed plan locks your rate for the whole contract.</p></div></details>
+    <details><summary>Will my power supply change if I switch retailer?</summary><div class="body"><p>No. Your electricity still comes through SP Group’s grid and the same meter, so reliability is the same and there is no interruption when you switch. Only the company that bills you for electricity changes.</p></div></details>
+    <details><summary>Can I use a referral code and a promo code together?</summary><div class="body"><p>It depends on the retailer. At Senoko, yes, the referral stacks with promo codes. At PacificLight you pick one, either the referral or the GETBACK promo. At Tuas Power the S$20 referral comes on top of its online rebate on PowerFIX 24 and 36.</p></div></details>
+    <details><summary>How much electricity does my home use?</summary><div class="body"><p>In 2024, the average was about 276 kWh a month for a 3-room HDB flat, 381 kWh for a 4-room, 464 kWh for a 5-room or executive flat, 522 kWh for a condo and 1,208 kWh for a landed home, according to the Ministry of Sustainability and the Environment. Your own figure is on your SP bill.</p></div></details>
+    <details><summary>What if I move house or leave a contract early?</summary><div class="body"><p>Retailers charge an early termination fee and claw back any sign-up rebate if you leave before the contract ends. Check the retailer’s factsheet before you sign, especially if you might move within the contract period.</p></div></details>
+  </div>
+  <p class="fine">Home-type guides: <a href="/cheapest-electricity-3-room-hdb/">3-room HDB</a> · <a href="/cheapest-electricity-5-room-hdb/">5-room and executive HDB</a> · <a href="/cheapest-electricity-condo/">condo</a> · <a href="/cheapest-electricity-landed-home/">landed home</a></p>
 </div></section>
 
 <section class="vsec"><div class="wrap">
@@ -162,6 +193,11 @@
     <div class="k">31.16¢ for Oct–Dec 2026</div>
     <div class="h">SP tariff, quarter by quarter →</div>
     <div class="d">Every quarter since Oct 2025, and why a fixed plan has beaten it each time.</div>
+  </a>
+  <a class="also" href="/geneco-vs-pacificlight/">
+    <div class="k">Head to head</div>
+    <div class="h">Geneco vs PacificLight →</div>
+    <div class="d">Same 30.50¢ on 2 years; PacificLight’s bigger rebate makes it about $98 cheaper, and its 3-year plan is cheaper still.</div>
   </a>
   <a class="also" href="/senoko-vs-tuas-power/">
     <div class="k">Head to head</div>
@@ -202,11 +238,86 @@
      "t24":[{"plan":"FIXED24","rate":30.90,"rebate":125,"note":"NEW125 rebate $125 · beats the referral link at this usage",
       "codes":[{"href":"https://www.keppelelectric.com/signup/select-plan/MjAxNTUx/UkVGRVIwMDE%3D","c":"FIXED24 Special","l":"My referral link · 24-month 30.40¢ + $25","mine":1},{"c":"NEW125","l":"Promo · $125 on FIXED24"}]},
             {"plan":"FIXED24 Special via referral","rate":30.40,"rebate":25,"note":"$25 referral · beats NEW125 at this usage",
-      "codes":[{"href":"https://www.keppelelectric.com/signup/select-plan/MjAxNTUx/UkVGRVIwMDE%3D","c":"FIXED24 Special","l":"My referral link · $25","mine":1}]}]}
+      "codes":[{"href":"https://www.keppelelectric.com/signup/select-plan/MjAxNTUx/UkVGRVIwMDE%3D","c":"FIXED24 Special","l":"My referral link · $25","mine":1}]}]},
+    {"name":"Geneco","url":"/geneco-vs-pacificlight/",
+     "t24":[{"plan":"Get It Fixed 24","rate":30.50,"rebate":130,"note":"GENECO130 rebate $130 · first 1,300 online sign-ups, to 4 Jan",
+      "codes":[{"c":"GENECO130","l":"Promo · $130 on Get It Fixed 24"}]}]},
+    {"name":"Sembcorp Power","url":"",
+     "t24":[{"plan":"24M Fixed Price Plan Home","rate":30.90,"rebate":0,"note":"no promo found · rate from the Government portal, 21 Nov",
+      "codes":[]}]}
   ]
 }
 </script>
 <script src="/app.js" defer></script>
 <script src="/compare.js" defer></script>
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://sgpowerdeals.com/#website",
+   "name": "SG Power Deals",
+   "url": "https://sgpowerdeals.com/",
+   "inLanguage": "en-SG"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sgpowerdeals.com/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which electricity retailer is cheapest in Singapore right now?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On a 3-year plan, PacificLight’s Savvy Saver 36 at 28.90¢/kWh, about $584 less than SP’s tariff over three years for a 4-room flat after its GETBACK36 rebate. On 2 years, Senoko’s Friends rate and PacificLight’s Savvy Saver 24 are within $5 of each other. The comparison on this page ranks all six retailers at your own usage."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it worth switching away from SP’s tariff?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, yes. Every fixed plan compared here is cheaper per kWh than SP’s 31.16¢ for Oct–Dec 2026, and SP’s tariff changes every quarter, while a fixed plan locks your rate for the whole contract."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my power supply change if I switch retailer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Your electricity still comes through SP Group’s grid and the same meter, so reliability is the same and there is no interruption when you switch. Only the company that bills you for electricity changes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use a referral code and a promo code together?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the retailer. At Senoko, yes, the referral stacks with promo codes. At PacificLight you pick one, either the referral or the GETBACK promo. At Tuas Power the S$20 referral comes on top of its online rebate on PowerFIX 24 and 36."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much electricity does my home use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In 2024, the average was about 276 kWh a month for a 3-room HDB flat, 381 kWh for a 4-room, 464 kWh for a 5-room or executive flat, 522 kWh for a condo and 1,208 kWh for a landed home, according to the Ministry of Sustainability and the Environment. Your own figure is on your SP bill."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What if I move house or leave a contract early?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Retailers charge an early termination fee and claw back any sign-up rebate if you leave before the contract ends. Check the retailer’s factsheet before you sign, especially if you might move within the contract period."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sgpowerdeals.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -44,5 +44,30 @@
     <loc>https://sgpowerdeals.com/personal-ai-agents/</loc>
     <lastmod>2026-11-28</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sgpowerdeals.com/geneco-vs-pacificlight/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sgpowerdeals.com/cheapest-electricity-3-room-hdb/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sgpowerdeals.com/cheapest-electricity-5-room-hdb/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sgpowerdeals.com/cheapest-electricity-condo/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sgpowerdeals.com/cheapest-electricity-landed-home/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>
