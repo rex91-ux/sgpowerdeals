@@ -1,45 +1,9 @@
 {
-  "last_run": "2026-12-19T01:40:06+00:00",
-  "status": "CHANGED",
-  "expected_baseline": "2026-10-13",
-  "changes": [
-    {
-      "field": "factsheet powerfix_36",
-      "was": "20261008(281)",
-      "now": "20261006(281)",
-      "was_rate_inc_gst": 30.63,
-      "now_rate_inc_gst": 30.63,
-      "severity": "repriced"
-    },
-    {
-      "field": "factsheet powerfix_24",
-      "was": "20261006(283.5)",
-      "now": "20261008(283.5)",
-      "was_rate_inc_gst": 30.9,
-      "now_rate_inc_gst": 30.9,
-      "severity": "repriced"
-    },
-    {
-      "field": "factsheet powerfix_25",
-      "was": "20260615(300)",
-      "now": "NOT FOUND on plans page",
-      "severity": "investigate",
-      "note": "Either the plan was withdrawn or their markup changed. Check by hand before trusting this."
-    },
-    {
-      "field": "rebate PowerFIX 24",
-      "was": "$100",
-      "now": "not found on promotions page",
-      "severity": "investigate",
-      "observed_amounts": [
-        20,
-        120,
-        160,
-        200,
-        380
-      ]
-    }
-  ],
+  "last_run": "2026-12-19T02:03:30+00:00",
+  "status": "UNCHANGED",
+  "signature": "",
+  "expected_baseline": "2026-12-19",
+  "changes": [],
   "baselined_this_run": {},
   "tracked_but_never_seen": [
     "powerdot_6"
