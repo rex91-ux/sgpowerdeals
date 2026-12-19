@@ -1,46 +1,45 @@
 {
-  "_comment": "Baseline of Tuas Power figures as verified 13 Oct 2026 against Tuas's own factsheets and campaign pages. The tripwire compares live values against this file. When a change is confirmed and the site is updated, update this file too — otherwise the tripwire keeps firing on the same change.",
-  "verified_on": "2026-10-13",
+  "_comment": "Baseline of Tuas Power figures, re-verified 19 Dec 2026 against Tuas's own plans and promotions pages (savewithtuas.com). The tripwire compares live values against this file. When a change is confirmed and the site is updated, update this file too — otherwise the tripwire keeps firing on the same change.",
+  "verified_on": "2026-12-19",
   "factsheet_versions": {
     "_comment": "Tuas encodes date and ex-GST rate in the PDF filename, e.g. powerfix_36_20261008(281)-$160_bill_rebate.pdf = 8 Oct 2026, 28.10c ex-GST. A filename change is the single most reliable repricing signal.",
     "_bootstrap": "A value of \"unknown\" means: track this plan, but adopt whatever the first run observes and write it back here. powerdot_6 stays unknown because its filename encodes a percentage (\"(10_)\") rather than a decimal rate and the rate group does not match it.",
-    "powerfix_36": "20261008(281)",
-    "powerfix_24": "20261006(283.5)",
+    "powerfix_36": "20261006(281)",
+    "powerfix_24": "20261008(283.5)",
     "powerfix_12": "20261006(285.8)",
-    "powerfix_25": "20260615(300)",
-    "powerdot_6": "unknown"
+    "powerdot_6": "unknown",
+    "_history": "19 Dec 2026: the 36/24 dates had been entered swapped (rates were right, so no reprice) and fired CHANGED daily; fixed. powerfix_25 (PowerFIX 25 G+) removed: Tuas withdrew it on 10 Dec 2026 along with ONGREEN."
   },
   "rates_inc_gst_cents": {
     "PowerFIX 36": 30.63,
     "PowerFIX 24": 30.9,
     "PowerFIX 12": 31.15,
-    "PowerFIX 25 G+": 32.7,
-    "_comment": "Tuas Power plans, GST-inclusive. Tuas RAISED rates on 6-8 Oct 2026 (36mth 29.40 -> 30.63, 24mth 29.80 -> 30.90, 12mth 31.00 -> 31.15) in the same week that SP's regulated tariff FELL 10.4% and PacificLight, Senoko and Geneco all cut. Verified 13 Oct 2026 against savewithtuas.com/our-electricity-plans/, which ties exactly to the ex-GST figures in the factsheet filenames."
+    "_comment": "Tuas Power plans, GST-inclusive, as shown on savewithtuas.com/our-electricity-plans/ on 19 Dec 2026 ($0.3063 / $0.3090 / $0.3115). Unchanged since the 6-8 Oct 2026 raise. PowerFIX 25 G+ withdrawn 10 Dec 2026."
   },
   "campaign": {
-    "_comment": "ONLINE: $100 on PowerFIX 24, $160 on PowerFIX 36, BILL CREDIT ONLY - no grocery e-voucher. Was due to end 11 Oct 2026; EXTENDED to 1 Nov 2026, confirmed on /promotions/ 13 Oct 2026. The 500-sign-up cap is no longer advertised on the campaign page. Other live campaigns as at 13 Oct: ONGREEN $100 on PowerFIX 25 G+, PRPL26 StarHub Premier+ worth $380, PRUOB UOB cashback up to 4.33%. A T&C PDF onrace26_tnc_20261007.pdf exists in the asset directory but no ONRACE26 campaign appears on /promotions/ yet - watch for it. CAVEAT still live: /promotions/ states the referral 'bill rebate will be revised when combined with another promotion', so the $160+$20=$180 stack is not guaranteed.",
+    "_comment": "ONLINE, re-read 19 Dec 2026 on the plans page: $120 bill rebate on PowerFIX 24, $200 on PowerFIX 36, until 10 January 2027 (extended from 6 Dec). Other live campaigns on /promotions/ on 19 Dec: PRPL26 (StarHub Premier+ worth $380) and PRUOB (UOB cashback up to 4.33%), both until 10 Jan 2027; referral $20. ONGREEN ended with PowerFIX 25 G+ on 10 Dec. The /promotions/online/ sub-page has served stale figures before, so the rebate check reads the plans page as well.",
     "code": "ONLINE",
-    "ends": "2026-11-01",
-    "rebate_powerfix_24": 100,
-    "rebate_powerfix_36": 160,
+    "ends": "2027-01-10",
+    "rebate_powerfix_24": 120,
+    "rebate_powerfix_36": 200,
     "signup_cap": null,
     "voucher_option": false
   },
   "pacificlight_reference_inc_gst_cents": {
-    "_comment": "PacificLight CUT rates on 8 Oct 2026 — Savvy Saver 36: 29.40 -> 28.90 (26.513 ex-GST), Savvy Saver 24: 29.80 -> 29.00 (26.605 ex-GST) — read from their own factsheet-detail pages on 13 Oct 2026. PacificLight is now ~1.7c CHEAPER than Tuas, reversing the Aug-Sep position. Senoko LifePower36 matches at 28.90 and Senoko LifePower24 / Geneco Get It Fixed 24 match at 29.00, so PacificLight is level with the market leaders rather than uniquely cheapest.",
+    "_comment": "PacificLight's own plans page and factsheets, read 19 Dec 2026: Savvy Saver 36 28.90 (factsheet 8 Oct 2026), Savvy Saver 24 30.50 (factsheet 4 Dec 2026, raised from 29.00). Used only by the editorial-inversion check (Tuas cheaper than PacificLight on the same term).",
     "Savvy Saver 36": 28.9,
-    "Savvy Saver 24": 29.0
+    "Savvy Saver 24": 30.5
   },
   "pacificlight_factsheet_slugs": {
     "_comment": "PacificLight factsheet slugs re-baselined by hand on 13 Oct 2026 from the factsheet listing. Each slug encodes plan AND factsheet date. A NEWER date on any tracked slug, or an UNTRACKED slug appearing, means PacificLight has repriced. NOTE: check.py currently only RECORDS these in rates-watch.json's pacificlight_discovery block and does NOT raise CHANGED on them — the 8 Oct reprice was captured on 11 Oct but reported as UNCHANGED. Widening check.py to diff these against this baseline is the single highest-value fix to the tripwire.",
     "_source": "https://www.pacificlight.com.sg/support/factsheet",
-    "_baselined_on": "2026-10-13",
+    "_baselined_on": "2026-12-19",
     "savvy_saver_36": "9-savvy-saver-36-8-oct-2026",
-    "savvy_saver_24": "06-savvy-saver-24-8-oct-2026",
-    "savvy_saver_12": "05-savvy-saver-12-8-oct-2026",
-    "sunny_side_up_12": "04-sunny-side-up-12-01-oct-2026",
+    "savvy_saver_24": "06-savvy-saver-24-4-dec-2026",
+    "savvy_saver_12": "05-savvy-saver-12-5-nov-2026",
+    "sunny_side_up_12": "04-sunny-side-up-12-5-nov-2026",
     "save_while_sleeping_24": "07-save-while-sleeping-24-8-oct-2026",
-    "stack_it_up_24": "08-Stack-It-Up-24-8-oct-2026",
+    "stack_it_up_24": "08-Stack-It-Up-24-4-dec-2026",
     "classic_60": "10-classic-60-20-aug-2026",
     "easy_peasy": "02-easy-peasy-no-contract-7-oct-2026",
     "easy_save": "1-easy-save-no-contract-1-july-2026",
@@ -53,10 +52,10 @@
     "inc_gst_cents": 31.16
   },
   "editorial_position": {
-    "_comment": "INVERTED on 13 Oct 2026. The Aug-Sep position (rates converged, nobody cheapest, rebates and perks decide) is dead. PacificLight is now ~1.73c cheaper than Tuas on 36 months and ~1.90c on 24 — worth roughly $242 over a three-year contract at 388.5 kWh/month, more than Tuas's $160 rebate returns. The site now says plainly that PacificLight is the cheaper choice and that Tuas's remaining advantage is the 12 months of free Singlife insurance. Neither page claims any retailer is 'cheapest in Singapore': PacificLight ties Senoko on both terms and Geneco on 24 months, and Keppel and Sembcorp publish no residential rate.",
+    "_comment": "INVERTED on 13 Oct 2026. The Aug-Sep position (rates converged, nobody cheapest, rebates and perks decide) is dead. PacificLight is now ~1.73c cheaper than Tuas on 36 months and ~1.90c on 24 — worth roughly $242 over a three-year contract at 388.5 kWh/month, more than Tuas's $160 rebate returns. The site now says plainly that PacificLight is the cheaper choice and that Tuas's remaining advantage is the 12 months of free Singlife insurance. Neither page claims any retailer is 'cheapest in Singapore': PacificLight ties Senoko on both terms and Geneco on 24 months, and Keppel and Sembcorp publish no residential rate. Updated 19 Dec 2026: PacificLight raised Savvy Saver 24 to 30.50 on 4 Dec, so the 24-month gap to Tuas (30.90) is now 0.40c; 36-month gap unchanged at 1.73c.",
     "pacificlight_is_cheaper_on_rate": true,
     "rates_converged": false,
     "pacificlight_vs_tuas_gap_cents_36mth": 1.73,
-    "pacificlight_vs_tuas_gap_cents_24mth": 1.9
+    "pacificlight_vs_tuas_gap_cents_24mth": 0.4
   }
 }

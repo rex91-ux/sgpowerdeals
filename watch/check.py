@@ -23,10 +23,12 @@ Design notes, so future-you knows why it looks like this:
 Standard library only, so there is nothing to install and nothing to pin.
 """
 
+import hashlib
 import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -66,15 +68,38 @@ CENTS_RATE_RE = re.compile(r"\b(\d{2}\.\d{2})\s*(?:¢|cents?|c/kWh)", re.IGNOREC
 REBATE_RE = re.compile(r"\$\s?(\d{2,3})\b")
 
 
-def fetch(url):
+def fetch(url, attempts=3):
+    """Fetch with retries. A single timeout or 5xx from their edge is common
+    and is not worth a FETCH_FAILED (or worse, a false CHANGED)."""
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
         "Accept": "text/html,application/xhtml+xml",
         "Accept-Language": "en-SG,en;q=0.9",
     })
-    with urllib.request.urlopen(req, timeout=45) as r:
-        raw = r.read()
-    return raw.decode("utf-8", errors="replace")
+    for i in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=45) as r:
+                raw = r.read()
+            return raw.decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as exc:
+            # 404 is an answer (e.g. a campaign sub-page taken down), not a
+            # glitch: don't retry it.
+            if exc.code == 404 or i == attempts - 1:
+                raise
+        except (urllib.error.URLError, OSError):
+            if i == attempts - 1:
+                raise
+        time.sleep(10 * (i + 1))
+
+
+def looks_like_plans_page(page):
+    """True if the plans page carries what a real plans page always has.
+
+    On 13 and 17 Dec 2026 Tuas served a page with no PDF links and no rates
+    (most likely a bot-check or a half-rendered response). The script read
+    that as "every plan withdrawn, campaign ended" and reported CHANGED. A
+    blank page proves nothing, so it must count as a failed read instead."""
+    return bool(FACTSHEET_RE.search(page)) and "powerfix" in page.lower()
 
 
 def main():
@@ -92,6 +117,17 @@ def main():
     for name, url in pages.items():
         try:
             html[name] = fetch(url)
+            if name == "plans" and not looks_like_plans_page(html[name]):
+                # One slow retry before giving up: these blank pages have
+                # been transient.
+                time.sleep(30)
+                html[name] = fetch(url)
+                if not looks_like_plans_page(html[name]):
+                    errors.append(
+                        f"plans ({url}): page came back without any PowerFIX "
+                        f"factsheet links ({len(html[name])} bytes) — likely "
+                        "a bot-check or blank page, not a real change")
+                    continue
         except (urllib.error.URLError, urllib.error.HTTPError, OSError) as exc:
             if name == "campaign":
                 # Expected once the campaign ends — Tuas takes the sub-page
@@ -199,7 +235,10 @@ def main():
 
     # Look for per-plan rebates across BOTH the landing page and the campaign
     # sub-page — the landing page carries only the headline figure.
-    rebates_seen = {int(m) for m in REBATE_RE.findall(promo + html["campaign"])}
+    # The plans page shows each plan's rebate next to its rate ("Bill Rebate
+    # $120 · Promo Code ONLINE"), so read it too: it is the most current.
+    rebates_seen = {int(m) for m in REBATE_RE.findall(
+        promo + html["campaign"] + html["plans"])}
     for label, amount in (("PowerFIX 24", camp["rebate_powerfix_24"]),
                           ("PowerFIX 36", camp["rebate_powerfix_36"])):
         if code_present and amount not in rebates_seen:
@@ -230,9 +269,16 @@ def main():
             })
 
     status = "CHANGED" if changes else "UNCHANGED"
+    # A stable fingerprint of WHAT changed (not when), so the workflow can
+    # tell "the same unresolved change again" from "something new" and
+    # avoid opening a fresh issue every day for the same finding.
+    signature = hashlib.sha1(json.dumps(
+        sorted(f"{c['field']}|{c['was']}|{c['now']}" for c in changes)
+    ).encode()).hexdigest()[:12] if changes else ""
     payload = {
         "last_run": now,
         "status": status,
+        "signature": signature,
         "expected_baseline": expected.get("verified_on"),
         "changes": changes,
         "baselined_this_run": baselined,
