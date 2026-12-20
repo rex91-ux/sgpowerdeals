@@ -68,6 +68,10 @@ CENTS_RATE_RE = re.compile(r"\b(\d{2}\.\d{2})\s*(?:¢|cents?|c/kWh)", re.IGNOREC
 REBATE_RE = re.compile(r"\$\s?(\d{2,3})\b")
 
 
+# Extra waits (seconds) before re-reading a plans page that came back blank.
+BLANK_PAGE_WAITS = (30, 60, 90, 120)
+
+
 def fetch(url, attempts=3):
     """Fetch with retries. A single timeout or 5xx from their edge is common
     and is not worth a FETCH_FAILED (or worse, a false CHANGED)."""
@@ -118,10 +122,15 @@ def main():
         try:
             html[name] = fetch(url)
             if name == "plans" and not looks_like_plans_page(html[name]):
-                # One slow retry before giving up: these blank pages have
-                # been transient.
-                time.sleep(30)
-                html[name] = fetch(url)
+                # Retry patiently before giving up: these blank pages have
+                # been transient (13, 17 and 20 Dec 2026). On 20 Dec a single
+                # 30s retry was not enough, but a re-run 15 minutes later read
+                # the page fine. So wait 30s, 60s, 90s, 120s (5 min in all).
+                for wait in BLANK_PAGE_WAITS:
+                    time.sleep(wait)
+                    html[name] = fetch(url)
+                    if looks_like_plans_page(html[name]):
+                        break
                 if not looks_like_plans_page(html[name]):
                     errors.append(
                         f"plans ({url}): page came back without any PowerFIX "
@@ -138,9 +147,21 @@ def main():
                 errors.append(f"{name} ({url}): {exc}")
 
     if errors:
+        # Count failed reads in a row. One blocked day proves nothing (the
+        # check runs again tomorrow), so the workflow only fails the run, and
+        # emails you, from the second FETCH_FAILED in a row.
+        streak = 1
+        try:
+            with open(OUT_PATH) as fh:
+                prev = json.load(fh)
+            if prev.get("status") == "FETCH_FAILED":
+                streak = int(prev.get("fetch_failed_streak", 1)) + 1
+        except (OSError, ValueError):
+            pass
         write_out({
             "last_run": now,
             "status": "FETCH_FAILED",
+            "fetch_failed_streak": streak,
             "changes": [],
             "errors": errors,
             "note": "Could not read Tuas's pages, so nothing was verified. "
