@@ -124,3 +124,4 @@ Appended by `.github/workflows/rates-watch.yml`. Every run writes a line, includ
 | 2026-12-19T01:40:06+00:00 | CHANGED | factsheet powerfix_36: 20261008(281) -> 20261006(281); factsheet powerfix_24: 20261006(283.5) -> 20261008(283.5); factsheet powerfix_25: 20260615(300) -> NOT FOUND on plans page; rebate PowerFIX 24: $100 -> not found on promotions page |
 | 2026-12-19T02:03:30+00:00 | UNCHANGED | no change |
 | 2026-12-20T01:19:04+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): page came back without any PowerFIX factsheet links (12016 bytes) — likely a bot-check or blank page, not a real change |
+| 2026-12-20T01:43:22+00:00 | UNCHANGED | no change |
