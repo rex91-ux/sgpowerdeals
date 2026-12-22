@@ -1,10 +1,10 @@
 {
-  "last_run": "2026-12-21T01:29:29+00:00",
+  "last_run": "2026-12-22T03:27:39+00:00",
   "status": "FETCH_FAILED",
-  "fetch_failed_streak": 1,
+  "fetch_failed_streak": 2,
   "changes": [],
   "errors": [
-    "plans (https://www.savewithtuas.com/our-electricity-plans/): page came back without any PowerFIX factsheet links (11856 bytes) \u2014 likely a bot-check or blank page, not a real change"
+    "plans (https://www.savewithtuas.com/our-electricity-plans/): page came back without any PowerFIX factsheet links (12075 bytes) \u2014 likely a bot-check or blank page, not a real change"
   ],
   "note": "Could not read Tuas's pages, so nothing was verified. This is NOT a clean bill of health."
 }

@@ -126,3 +126,4 @@ Appended by `.github/workflows/rates-watch.yml`. Every run writes a line, includ
 | 2026-12-20T01:19:04+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): page came back without any PowerFIX factsheet links (12016 bytes) — likely a bot-check or blank page, not a real change |
 | 2026-12-20T01:43:22+00:00 | UNCHANGED | no change |
 | 2026-12-21T01:29:29+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): page came back without any PowerFIX factsheet links (11856 bytes) — likely a bot-check or blank page, not a real change |
+| 2026-12-22T03:27:39+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): page came back without any PowerFIX factsheet links (12075 bytes) — likely a bot-check or blank page, not a real change |
