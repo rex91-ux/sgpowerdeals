@@ -96,6 +96,45 @@ def fetch(url, attempts=3):
         time.sleep(10 * (i + 1))
 
 
+def fetch_rendered(url):
+    """Load the page in headless Chromium and return the rendered HTML.
+
+    From 20 Dec 2026 Tuas has served GitHub's runners a ~12 KB page with no
+    plans on it (a bot-check), even after 5 minutes of retries, while a
+    normal browser gets the full 76 KB page. A real browser engine gets
+    through, so this is the fallback when the plain fetch comes back blank.
+    Returns "" if Playwright isn't installed or the load fails."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("playwright not installed; no browser fallback", file=sys.stderr)
+        return ""
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(user_agent=UA, locale="en-SG")
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            # Give a bot-check time to clear and the plan cards to render.
+            for _ in range(12):
+                html = page.content()
+                if looks_like_plans_page(html):
+                    break
+                page.wait_for_timeout(5000)
+            html = page.content()
+            browser.close()
+            return html
+    except Exception as exc:  # any browser failure = no fallback, not a crash
+        print(f"browser fallback failed: {exc}", file=sys.stderr)
+        return ""
+
+
+def page_hint(page):
+    """A short description of a blank page, so the log says what Tuas sent."""
+    m = re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I)
+    title = re.sub(r"\s+", " ", m.group(1)).strip()[:80] if m else "no title"
+    return f'{len(page)} bytes, title "{title}"'
+
+
 def looks_like_plans_page(page):
     """True if the plans page carries what a real plans page always has.
 
@@ -126,16 +165,23 @@ def main():
                 # been transient (13, 17 and 20 Dec 2026). On 20 Dec a single
                 # 30s retry was not enough, but a re-run 15 minutes later read
                 # the page fine. So wait 30s, 60s, 90s, 120s (5 min in all).
-                for wait in BLANK_PAGE_WAITS:
-                    time.sleep(wait)
-                    html[name] = fetch(url)
-                    if looks_like_plans_page(html[name]):
-                        break
+                blank = page_hint(html[name])
+                print(f"plans page blank ({blank}); trying a real browser",
+                      file=sys.stderr)
+                rendered = fetch_rendered(url)
+                if looks_like_plans_page(rendered):
+                    html[name] = rendered
+                else:
+                    for wait in BLANK_PAGE_WAITS:
+                        time.sleep(wait)
+                        html[name] = fetch(url)
+                        if looks_like_plans_page(html[name]):
+                            break
                 if not looks_like_plans_page(html[name]):
                     errors.append(
                         f"plans ({url}): page came back without any PowerFIX "
-                        f"factsheet links ({len(html[name])} bytes) — likely "
-                        "a bot-check or blank page, not a real change")
+                        f"factsheet links ({blank}), in a headless browser "
+                        "too — likely a bot-check, not a real change")
                     continue
         except (urllib.error.URLError, urllib.error.HTTPError, OSError) as exc:
             if name == "campaign":

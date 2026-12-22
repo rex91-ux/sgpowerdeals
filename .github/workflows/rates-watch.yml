@@ -28,6 +28,14 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # Headless Chromium, used only when Tuas sends the runner its blank
+      # bot-check page instead of the plans (every day from 20 Dec 2026).
+      - name: Install browser fallback
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+        continue-on-error: true
+
       - name: Check Tuas rates and campaign
         id: check
         run: python3 watch/check.py
