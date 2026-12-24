@@ -129,3 +129,4 @@ Appended by `.github/workflows/rates-watch.yml`. Every run writes a line, includ
 | 2026-12-22T03:27:39+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): page came back without any PowerFIX factsheet links (12075 bytes) — likely a bot-check or blank page, not a real change |
 | 2026-12-22T06:06:11+00:00 | UNCHANGED | no change |
 | 2026-12-23T02:46:35+00:00 | UNCHANGED | no change |
+| 2026-12-24T02:52:45+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): HTTP Error 403: Forbidden; promotions (https://www.savewithtuas.com/promotions/): HTTP Error 403: Forbidden |
