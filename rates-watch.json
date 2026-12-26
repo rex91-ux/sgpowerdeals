@@ -1,7 +1,7 @@
 {
-  "last_run": "2026-12-25T02:43:39+00:00",
+  "last_run": "2026-12-26T02:32:27+00:00",
   "status": "FETCH_FAILED",
-  "fetch_failed_streak": 2,
+  "fetch_failed_streak": 3,
   "changes": [],
   "errors": [
     "plans (https://www.savewithtuas.com/our-electricity-plans/): HTTP Error 403: Forbidden",
