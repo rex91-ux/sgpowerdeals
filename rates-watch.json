@@ -1,11 +1,6 @@
 {
-  "last_run": "2026-12-27T01:48:06+00:00",
-  "status": "FETCH_FAILED",
-  "fetch_failed_streak": 4,
+  "last_run": "2026-12-27T06:30:00+00:00",
+  "status": "RETIRED",
   "changes": [],
-  "errors": [
-    "plans (https://www.savewithtuas.com/our-electricity-plans/): HTTP Error 403: Forbidden",
-    "promotions (https://www.savewithtuas.com/promotions/): HTTP Error 403: Forbidden"
-  ],
-  "note": "Could not read Tuas's pages, so nothing was verified. This is NOT a clean bill of health."
+  "note": "This GitHub check was switched off on 27 Dec 2026 because Tuas blocks GitHub's servers. Tuas is now checked daily at 07:00 SGT by the WhatsApp bot on the spare Mac (claude-bot/tuas.py), which compares Tuas's PowerFIX 24/36 rates and rebates with the live site and posts to the Telegram Deals topic. Nothing in this file is a current result."
 }
