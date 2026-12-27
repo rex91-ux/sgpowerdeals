@@ -133,3 +133,4 @@ Appended by `.github/workflows/rates-watch.yml`. Every run writes a line, includ
 | 2026-12-25T02:43:39+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): HTTP Error 403: Forbidden; promotions (https://www.savewithtuas.com/promotions/): HTTP Error 403: Forbidden |
 | 2026-12-26T02:32:27+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): HTTP Error 403: Forbidden; promotions (https://www.savewithtuas.com/promotions/): HTTP Error 403: Forbidden |
 | 2026-12-27T01:48:06+00:00 | FETCH_FAILED | plans (https://www.savewithtuas.com/our-electricity-plans/): HTTP Error 403: Forbidden; promotions (https://www.savewithtuas.com/promotions/): HTTP Error 403: Forbidden |
+| 2026-12-27T06:30:00+00:00 | RETIRED | GitHub check switched off (Tuas blocks GitHub). Now runs daily on the spare Mac (claude-bot/tuas.py), results in Telegram Deals. |
